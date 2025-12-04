@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>City General Hospital - Doctor Booking</title>
+    <style>
+        :root {
+            --primary: #0f766e;
+            --primary-dark: #0d5f58;
+            --secondary: #f0fdfa;
+            --text: #1e293b;
+            --text-light: #64748b;
+            --white: #ffffff;
+            --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: #f8fafc;
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: var(--white);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-light);
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .hero {
+            background: linear-gradient(to right, var(--primary), var(--primary-dark));
+            color: var(--white);
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            min-height: 60vh;
+        }
+
+        .widget-section {
+            background: var(--white);
+            border-radius: 1rem;
+            box-shadow: var(--shadow);
+            padding: 2rem;
+            margin-top: -3rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        .section-header {
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .section-header h2 {
+            color: var(--text);
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-header p {
+            color: var(--text-light);
+        }
+
+        footer {
+            background-color: var(--text);
+            color: var(--white);
+            padding: 3rem 2rem;
+            margin-top: 4rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            gap: 2rem;
+        }
+
+        .footer-links a {
+            color: #94a3b8;
+            text-decoration: none;
+            margin: 0 1rem;
+        }
+
+        /* Widget Container Styling */
+        #medistack-doctors-widget {
+            min-height: 400px;
+            width: 100%;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+                </svg>
+                City General
+            </a>
+            <nav class="nav-links">
+                <a href="#">Home</a>
+                <a href="#">Services</a>
+                <a href="#">Doctors</a>
+                <a href="#">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="hero">
+        <h1>World-Class Healthcare</h1>
+        <p>Expert medical professionals ready to care for you and your family. Book an appointment today.</p>
+    </div>
+
+    <main>
+        <section class="widget-section">
+            <div class="section-header">
+                <h2>Find a Doctor</h2>
+                <p>Browse our specialists and schedule your visit</p>
+            </div>
+
+            <!-- MediStack Widget Container -->
+            <div id="medistack-doctors-widget"></div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div>
+                <h3>City General Hospital</h3>
+                <p>123 Medical Center Drive, Health City</p>
+            </div>
+            <div class="footer-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Emergency</a>
+            </div>
+            <p>&copy; 2024 City General Hospital. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- MediStack Widget Loader -->
+    <script src="https://sakib-dev.medistack.net/widget-loader.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Check if the widget library loaded successfully
+            if (typeof MediStackWidget !== 'undefined') {
+                MediStackWidget.init({
+                    containerId: 'medistack-doctors-widget',
+                    apiBase: 'https://sakib-dev.medistack.net',
+                    widgetUrl: 'https://sakib-dev.medistack.net/widget/doctors',
+                    bookingUrl: '#booking-confirmation',
+                    specialty: 'All',
+                    openInNewTab: false,
+                    onBookClick: function (doctorId) {
+                        alert('Booking initiated for doctor ID: ' + doctorId);
+                    }
+                });
+            } else {
+                console.error('MediStackWidget not loaded');
+                // Fallback or error message
+                const container = document.getElementById('medistack-doctors-widget');
+                container.innerHTML = `
+                    <div style="text-align: center; padding: 2rem; color: #64748b;">
+                        <p>Widget could not be loaded.</p>
+                        <p style="font-size: 0.9rem; margin-top: 0.5rem;">
+                            Please ensure <a href="https://sakib-dev.medistack.net/widget-loader.js">https://sakib-dev.medistack.net/widget-loader.js</a> is accessible.
+                        </p>
+                    </div>
+                `;
+            }
+        });
+    </script>
+</body>
+
+</html>
